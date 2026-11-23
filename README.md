@@ -8,6 +8,7 @@ Proyecto de tesis de un estudiante de neurocirugía, pensado para crecer a toda 
 - `herramientas/`: material de estudio (uso educativo, no es opinión médica). Empieza por `herramientas/index.html`:
   - `atlas-encefalo.html`: atlas 3D del encéfalo por fases.
   - `visor-estudios.html`: visor de TC y RM (cortes y 3D) con atlas sobre el estudio y medidas de hipófisis.
+  - `tumores-linea-media.html` (+ `tumores-datos.js`): estudio de tumores de línea media por fosa, con esquemas TC/RM, diferencial, campos visuales, calculadoras y preguntas. Solo en español por ahora.
   - `plomada.html`: medición de parámetros espinopélvicos en una radiografía de perfil.
   - `guia-atlas.html` y `guia-marcado.html`: guías paso a paso.
   - Las tres herramientas tienen botón ES / EN, botones grandes para el teléfono y deshacer/rehacer (las medidas y lesiones se guardan solo en el navegador, sin datos de pacientes).

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumores de línea media · Herramienta de estudio</title>
+<meta name="description" content="Tumores cerebrales de línea media por fosa craneal: clínica, imagen, diagnóstico diferencial, cirugía y seguimiento. Con esquemas, simulador de campos visuales, calculadoras y preguntas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  :root{--linea:#cfd5ee;--bien:#126b41;--mal:#b3243f;--panel:#fff}
+  body{padding-bottom:6rem}
+  main{max-width:62rem}
+  .cab{background:var(--indigo);color:#fff;padding:1.1rem 1rem 1rem}
+  .cab .in{max-width:62rem;margin:0 auto}
+  .cab h1{margin:.2rem 0 .3rem;font-size:1.6rem;line-height:1.2}
+  .cab p{margin:.2rem 0;color:#dfe3f7;font-size:.95rem;line-height:1.45}
+  .cab a{color:var(--mango)}
+  .aviso{background:#fff7e0;border:2px solid var(--mango);border-radius:12px;padding:.6rem .8rem;margin:.8rem auto 0;max-width:62rem;font-size:.9rem;line-height:1.45;color:var(--tinta)}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:3px solid var(--indigo);display:grid;grid-template-columns:repeat(6,1fr);padding:0 0 env(safe-area-inset-bottom)}
+  .tabbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:.25rem 0;border:0;background:#fff;color:var(--indigo);font:inherit;font-size:.72rem;font-weight:700;line-height:1.1;cursor:pointer}
+  .tabbtn .ic{font-size:1.45rem;line-height:1}
+  .tabbtn[aria-selected="true"]{background:var(--indigo);color:#fff}
+  @media(min-width:40rem){.tabbtn{font-size:.95rem;flex-direction:row;gap:.4rem}}
+  .btn{min-height:48px;padding:.45rem 1rem;border:2px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+  .btn:hover{background:#e3e8fb}
+  .btn.pri,.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--indigo);color:#fff}
+  .btn.sm{min-height:40px;padding:.3rem .7rem;font-size:.92rem}
+  button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--mango);outline-offset:2px}
+  .panel{margin:0;padding:.2rem 0}
+  .panel[hidden]{display:none}
+  h2{font-size:1.45rem;margin:1.1rem 0 .4rem;color:var(--indigo)}
+  h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.15rem;margin:1rem 0 .3rem;color:var(--indigo)}
+  p{margin:.4rem 0}
+  .fino{font-size:.88rem;color:var(--suave)}
+  .card{background:var(--panel);border:2px solid var(--linea);border-radius:14px;padding:.8rem .9rem;margin:.7rem 0}
+  .grid3{display:grid;gap:.7rem;grid-template-columns:1fr}
+  @media(min-width:48rem){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .dos{display:grid;gap:1rem;grid-template-columns:1fr}
+  @media(min-width:52rem){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+  .row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+  .chip{display:inline-block;border-radius:999px;padding:.12rem .65rem;font-size:.85rem;font-weight:700;color:#fff}
+  .fig{background:#0b0e12;border-radius:14px;padding:.4rem;position:relative}
+  .fig svg{display:block;width:100%;height:auto;max-height:70vh}
+  .figcap{margin:.4rem 0 0;font-size:.92rem;line-height:1.45}
+  .acc{border:2px solid var(--linea);border-radius:12px;margin:.55rem 0;background:#fff}
+  .acc[open]{border-color:var(--indigo)}
+  .acc>summary{cursor:pointer;padding:.7rem .9rem;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:flex-start;text-align:left;color:var(--indigo);list-style:none}
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary::before{content:"▸";margin-right:.5rem;transition:transform .15s}
+  .acc[open]>summary::before{transform:rotate(90deg)}
+  .acc>.cuerpo{padding:0 .9rem .8rem}
+  .acc ul{margin:.3rem 0 .5rem;padding-left:1.2rem}
+  .acc li{margin:.25rem 0}
+  .acc h4{margin:.8rem 0 .2rem;font-size:1rem;color:var(--guayaba)}
+  label{font-weight:700;font-size:.95rem}
+  select,input[type=number],input[type=text],input[type=date]{font:inherit;min-height:48px;border:2px solid var(--indigo);border-radius:10px;padding:.3rem .5rem;background:#fff;color:var(--tinta);max-width:100%}
+  input[type=range]{width:100%;min-height:44px;accent-color:var(--indigo)}
+  .campo{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+  .campos{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+  .res{font-weight:700;color:var(--indigo)}
+  .barra{height:12px;border-radius:6px;background:#e3e8fb;overflow:hidden;margin:.3rem 0}
+  .barra>i{display:block;height:100%;background:var(--indigo)}
+  .dim{opacity:.5}
+  .dd{display:flex;flex-direction:column;gap:.15rem}
+  .ok{color:var(--bien);font-weight:700}.no{color:var(--mal);font-weight:700}.med{color:#8a5a00;font-weight:700}
+  .opt{display:block;width:100%;text-align:left;margin:.45rem 0;font-weight:400;font-size:1.02rem}
+  .opt.bien{background:#dff3e8;border-color:var(--bien);color:#0b3d25}
+  .opt.mal{background:#fbe3e8;border-color:var(--mal);color:#6b0d22}
+  .exp{background:#eef1fb;border-left:6px solid var(--indigo);border-radius:8px;padding:.6rem .8rem;margin:.7rem 0}
+  .mis img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:2px solid var(--linea);cursor:zoom-in;display:block}
+  .mis .it{position:relative}
+  .mis .del{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--mal);background:#fff;color:var(--mal);font-weight:800;cursor:pointer}
+  #zoom{position:fixed;inset:0;background:rgba(10,12,30,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:1rem}
+  #zoom[hidden]{display:none}
+  #zoom img{max-width:100%;max-height:100%;border-radius:8px}
+  #zoom button{position:absolute;top:.6rem;right:.6rem}
+  .marca-fig .mk{cursor:pointer}
+  .marca-fig .band{cursor:pointer}
+  table.t{border-collapse:collapse;width:100%;font-size:.95rem}
+  table.t td,table.t th{border-bottom:1px solid var(--linea);padding:.35rem .4rem;text-align:left;vertical-align:top}
+  footer.pie{max-width:62rem;margin:1.5rem auto 0;padding:0 1rem;font-size:.88rem;color:var(--suave);line-height:1.5}
+  footer.pie a{color:var(--indigo)}
+</style>
+</head>
+<body>
+<header class="cab"><div class="in">
+  <p><a href="index.html">← Herramientas de estudio</a> · <a href="../index.html">Fundación Hipófisis Venezuela</a></p>
+  <h1>Tumores de línea media</h1>
+  <p>Anterior, media y posterior: clínica, imagen, diferencial, cirugía y seguimiento.</p>
+</div></header>
+<details class="aviso" role="note"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">⚠️ Aviso importante (toca para leer)</summary><p style="margin:.3rem 0"><b>Material de estudio.</b> No sirve para diagnosticar ni tratar a una persona y no reemplaza la consulta médica. Los textos no han sido revisados por un especialista: contrástalos con la bibliografía. Los dibujos son <b>esquemas didácticos</b>, no estudios de pacientes. <b>Emergencia</b> (dolor de cabeza súbito e intenso, pérdida repentina de visión, confusión): acude a urgencias.</p></details>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button class="tabbtn" role="tab" id="tb-mapa" data-tab="mapa" aria-selected="true"><span class="ic" aria-hidden="true">🗺️</span>Mapa</button>
+  <button class="tabbtn" role="tab" id="tb-fichas" data-tab="fichas" aria-selected="false"><span class="ic" aria-hidden="true">📖</span>Fichas</button>
+  <button class="tabbtn" role="tab" id="tb-ddx" data-tab="ddx" aria-selected="false"><span class="ic" aria-hidden="true">🔎</span>Diferencial</button>
+  <button class="tabbtn" role="tab" id="tb-campos" data-tab="campos" aria-selected="false"><span class="ic" aria-hidden="true">👁️</span>Visión</button>
+  <button class="tabbtn" role="tab" id="tb-medidas" data-tab="medidas" aria-selected="false"><span class="ic" aria-hidden="true">📏</span>Medidas</button>
+  <button class="tabbtn" role="tab" id="tb-quiz" data-tab="quiz" aria-selected="false"><span class="ic" aria-hidden="true">✅</span>Preguntas</button>
+</nav>
+
+<main>
+  <!-- MAPA -->
+  <section class="panel" id="p-mapa" role="tabpanel" aria-labelledby="tb-mapa">
+    <h2>Mapa por fosa craneal</h2>
+    <p>Corte sagital de la línea media (la cara está a la izquierda). Toca una zona para ver su fosa, o un número para abrir la ficha del tumor.</p>
+    <div class="dos">
+      <div>
+        <div class="fig marca-fig" id="mapa-svg"></div>
+        <div class="row" style="margin-top:.5rem"><button class="btn sm" id="btn-etq" aria-pressed="false">Mostrar nombres de estructuras</button></div>
+        <p class="fino">Esquema didáctico, no es un estudio real.</p>
+      </div>
+      <div id="mapa-fosas"></div>
+    </div>
+  </section>
+
+  <!-- FICHAS -->
+  <section class="panel" id="p-fichas" role="tabpanel" aria-labelledby="tb-fichas" hidden>
+    <h2>Fichas</h2>
+    <div class="row">
+      <label for="fsel">Tumor:</label>
+      <select id="fsel" style="flex:1;min-width:12rem"></select>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="btn sm" id="f-prev">← Anterior</button>
+      <button class="btn sm" id="f-next">Siguiente →</button>
+    </div>
+    <div id="ficha"></div>
+  </section>
+
+  <!-- DDX -->
+  <section class="panel" id="p-ddx" role="tabpanel" aria-labelledby="tb-ddx" hidden>
+    <h2>Diagnóstico diferencial</h2>
+    <p>Marca lo que ves en el caso. Los tumores se ordenan según cuánto coinciden. «Cualquiera» no cuenta.</p>
+    <div class="card"><div class="campos" id="ddx-form"></div>
+      <div class="row" style="margin-top:.7rem"><button class="btn sm" id="ddx-clear">Limpiar</button></div></div>
+    <div id="ddx-out" aria-live="polite"></div>
+    <p class="fino">Es una ayuda para estudiar: cada tumor tiene excepciones. Abre la ficha para ver los detalles.</p>
+  </section>
+
+  <!-- CAMPOS -->
+  <section class="panel" id="p-campos" role="tabpanel" aria-labelledby="tb-campos" hidden>
+    <h2>Campos visuales</h2>
+    <p>Elige dónde está la lesión y mira qué defecto produce. El ojo izquierdo (OI) está a la izquierda y el derecho (OD) a la derecha; la zona oscura es lo que el paciente no ve.</p>
+    <div class="dos">
+      <div>
+        <div class="row" id="campos-btns" style="flex-direction:column;align-items:stretch"></div>
+      </div>
+      <div class="card">
+        <div id="campos-svg"></div>
+        <div id="campos-sev" class="campo" hidden>
+          <label for="sev">Avance del defecto: <span id="sev-v"></span></label>
+          <input type="range" id="sev" min="1" max="3" step="1" value="1">
+        </div>
+        <p id="campos-txt" aria-live="polite"></p>
+        <div class="row" id="campos-tum"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIDAS -->
+  <section class="panel" id="p-medidas" role="tabpanel" aria-labelledby="tb-medidas" hidden>
+    <h2>Medidas</h2>
+    <p>Calculadoras para seguir un tumor si no se opera. Los datos no se guardan ni se envían.</p>
+
+    <div class="card">
+      <h3>Volumen aproximado (ABC/2) y crecimiento</h3>
+      <p class="fino">V = A × B × C ÷ 2. A, B y C son los tres diámetros mayores perpendiculares. Es una aproximación a un elipsoide: en tumores irregulares sobreestima; si puedes, usa volumetría con segmentación.</p>
+      <div class="row"><label for="vu">Unidad:</label><select id="vu"><option value="mm">mm</option><option value="cm">cm</option></select></div>
+      <div class="dos">
+        <div><h4 style="margin:.6rem 0 .2rem">Primer estudio</h4>
+          <div class="campos"><div class="campo"><label for="a1">A</label><input type="number" id="a1" min="0" step="any" inputmode="decimal"></div>
+          <div class="campo"><label for="b1">B</label><input type="number" id="b1" min="0" step="any" inputmode="decimal"></div>
+          <div class="campo"><label for="c1">C</label><input type="number" id="c1" min="0" step="any" inputmode="decimal"></div></div></div>
+        <div><h4 style="margin:.6rem 0 .2rem">Estudio de control</h4>
+          <div class="campos"><div class="campo"><label for="a2">A</label><input type="number" id="a2" min="0" step="any" inputmode="decimal"></div>
+          <div class="campo"><label for="b2">B</label><input type="number" id="b2" min="0" step="any" inputmode="decimal"></div>
+          <div class="campo"><label for="c2">C</label><input type="number" id="c2" min="0" step="any" inputmode="decimal"></div></div></div>
+      </div>
+      <div class="campo" style="max-width:14rem;margin-top:.6rem"><label for="mes">Meses entre los dos estudios</label><input type="number" id="mes" min="0" step="any" inputmode="decimal"></div>
+      <p class="res" id="vol-out" aria-live="polite">Escribe los diámetros.</p>
+    </div>
+
+    <div class="card">
+      <h3>Índice de Evans (hidrocefalia)</h3>
+      <p class="fino">En un corte axial a nivel del agujero de Monro: ancho máximo de los cuernos frontales ÷ ancho interno máximo del cráneo. Más de 0,30 indica ventriculomegalia.</p>
+      <div class="campos"><div class="campo"><label for="ev1">Cuernos frontales (mm)</label><input type="number" id="ev1" min="0" step="any" inputmode="decimal"></div>
+      <div class="campo"><label for="ev2">Ancho interno del cráneo (mm)</label><input type="number" id="ev2" min="0" step="any" inputmode="decimal"></div></div>
+      <p class="res" id="ev-out" aria-live="polite">Escribe los dos anchos.</p>
+    </div>
+
+    <div class="card">
+      <h3>Clasificación de Knosp (seno cavernoso)</h3>
+      <p class="fino">Corte coronal. Tres líneas entre la carótida supraclinoidea (arriba) y la intracavernosa (abajo): tangente medial, línea intercarotídea y tangente lateral. Mueve el control para ver cómo cambia el grado.</p>
+      <div class="dos"><div class="fig" id="knosp-svg" style="background:#fff;border:2px solid var(--linea)"></div>
+        <div><div class="campo"><label for="kn">Extensión lateral del tumor</label><input type="range" id="kn" min="0" max="4" step="1" value="1"></div>
+        <p class="res" id="kn-out" aria-live="polite"></p><p class="fino">A mayor grado, más probable la invasión del seno cavernoso y más difícil la resección completa.</p></div></div>
+    </div>
+
+    <div class="card">
+      <h3>Qué medir si no se opera</h3>
+      <table class="t"><thead><tr><th>Tipo</th><th>Medir</th></tr></thead><tbody>
+        <tr><td>Adenoma / lesión selar</td><td>Volumen, distancia al quiasma (mm), Knosp, campos visuales, hormonas.</td></tr>
+        <tr><td>Meningioma</td><td>Tres diámetros o volumen, edema, relación con nervios y vasos, visión.</td></tr>
+        <tr><td>Quiste (Rathke, pineal, coloide)</td><td>Diámetro máximo, ventrículos (Evans), síntomas de hidrocefalia.</td></tr>
+        <tr><td>Glioma (óptico, tronco)</td><td>Visión (agudeza, campos, OCT), criterios RAPNO, estado neurológico.</td></tr>
+        <tr><td>Tumor con quiste y nódulo</td><td>Volumen del nódulo y del quiste por separado.</td></tr>
+      </tbody></table>
+      <p class="fino">Compara siempre el mismo plano, la misma secuencia y, de ser posible, el mismo equipo.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="tb-quiz" hidden>
+    <h2>Preguntas</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+
+<div id="zoom" hidden role="dialog" aria-label="Imagen ampliada"><button class="btn" id="zoom-x">Cerrar</button><img alt="Imagen propia ampliada"></div>
+
+<footer class="pie">
+  <p><b>Qué contiene y qué no.</b> Resumen de estudio de tumores de línea media. No incluye dosis ni indicaciones para pacientes concretos. Los tiempos de control y los umbrales son orientativos: sigue la guía de tu servicio.</p>
+  <p><b>Imágenes.</b> Los esquemas están dibujados para esta herramienta y simulan cómo se ve cada tumor en cada secuencia. Para ver estudios reales, abre el <a href="visor-estudios.html">visor de estudios</a> o agrega tus propias capturas en cada ficha (sin nombre ni datos del paciente; se quedan solo en tu navegador).</p>
+  <p><b>Fuentes generales para contrastar:</b> clasificación de tumores del sistema nervioso central de la OMS (2021), guías de la Sociedad Endocrina para tumores hipofisarios, criterios RANO/RAPNO, y los libros de texto de neurocirugía y neurorradiología de tu servicio.</p>
+  <p><a href="index.html">Volver a las herramientas</a></p>
+</footer>
+
+<script src="tumores-datos.js"></script>
+<script>
+(function(){
+'use strict';
+const {FOSAS,MODOS,TUMORES,CAMPOS,QUIZ}=window.TLM;
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const T={};TUMORES.forEach((t,i)=>{t.num=i+1;T[t.id]=t});
+const F={};FOSAS.forEach(f=>F[f.id]=f);
+const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+
+/* ───────── Esquema sagital ───────── */
+const g=v=>{v=Math.max(0,Math.min(255,Math.round(v)));return 'rgb('+v+','+v+','+v+')'};
+const PAL=[
+ {brain:125,wm:112,csf:60,bone:250,air:3,gland:130,cer:122,edema:88,dura:140,bg:14,chi:140},
+ {brain:118,wm:150,csf:26,bone:205,air:3,gland:150,cer:116,edema:88,dura:130,bg:14,chi:150},
+ {brain:118,wm:150,csf:26,bone:205,air:3,gland:215,cer:116,edema:88,dura:225,bg:14,chi:150},
+ {brain:150,wm:100,csf:240,bone:125,air:3,gland:125,cer:148,edema:205,dura:90,bg:14,chi:110},
+ {brain:88,wm:96,csf:12,bone:35,air:2,gland:80,cer:86,edema:104,dura:60,bg:10,chi:96}
+];
+function ell(s,fill,ex){return '<ellipse cx="'+s[0]+'" cy="'+s[1]+'" rx="'+s[2]+'" ry="'+s[3]+'" transform="rotate('+(s[4]||0)+' '+s[0]+' '+s[1]+')" fill="'+fill+'" '+(ex||'')+'/>'}
+function sag(t,mi,o){
+  o=o||{};const P=PAL[mi],f=t&&t.fig,L=[];
+  const hy=f&&f.hydro;
+  L.push('<rect width="400" height="380" fill="'+g(P.bg)+'"/>');
+  const bone='fill="none" stroke="'+g(P.bone)+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  L.push('<path d="M46 236 C40 128 96 44 200 40 C300 36 372 100 370 200 C369 252 352 300 326 332 C300 350 270 352 242 350" '+bone+'/>');
+  L.push('<path d="M46 236 L62 258 L150 268 L156 266 L160 292 L188 292 L190 262 L212 344 L222 352" '+bone+'/>');
+  L.push('<path d="M238 240 C280 233 335 233 346 246 C364 270 354 306 326 326 C298 342 262 338 240 326 L234 300 Z" fill="'+g(P.cer)+'" stroke="'+g(P.csf)+'" stroke-width="3"/>');
+  L.push('<path d="M262 252 C300 250 330 262 340 280 M258 270 C296 270 326 284 332 302 M254 290 C286 292 312 304 316 318" fill="none" stroke="'+g(P.cer-(mi==3?30:-14))+'" stroke-width="1.5" opacity=".6"/>');
+  L.push('<path d="M64 196 C60 120 118 62 200 58 C285 54 348 105 352 180 C354 210 348 226 336 232 L262 232 L250 232 L238 240 L236 262 L232 290 L228 322 L224 345 L226 364 L206 364 L208 330 C210 300 214 290 205 275 C200 266 197 262 192 258 L186 252 L176 248 L160 244 C140 244 110 244 90 236 C70 228 66 212 64 196 Z" fill="'+g(P.brain)+'" stroke="'+g(P.csf)+'" stroke-width="3"/>');
+  const lv=hy?'M122 166 C136 126 190 118 222 122 C250 128 262 148 264 176 C250 190 224 196 196 192 C168 192 140 184 122 166 Z':'M122 160 C136 126 190 118 222 122 C246 128 258 146 260 170 C244 150 222 136 196 134 C168 134 142 144 122 160 Z';
+  L.push('<path d="'+lv+'" fill="'+g(P.csf)+'"/>');
+  L.push('<path d="M96 150 C110 96 180 78 224 86 C262 94 286 128 288 168 L270 172 C266 140 248 112 220 106 C184 100 130 116 118 158 Z" fill="'+g(P.wm)+'"/>');
+  L.push('<path d="M180 178 L228 182 L234 214 L216 228 L198 248 L186 248 L180 222 Z" fill="'+g(P.csf)+'"/>');
+  L.push('<path d="M224 224 L234 222 L240 256 L232 258 Z" fill="'+g(P.csf)+'"/>');
+  L.push('<path d="M236 258 L260 277 L238 306 Z" fill="'+g(P.csf)+'"/>');
+  L.push('<path d="M214 276 C214 300 212 326 214 350" fill="none" stroke="'+g(P.wm)+'" stroke-width="10" opacity=".55" stroke-linecap="round"/>');
+  L.push('<path d="M240 240 L342 233" stroke="'+g(P.dura)+'" stroke-width="2" fill="none"/>');
+  L.push(ell([164,246,10,3.2,0],g(P.chi)));
+  L.push(ell([246,186,6,5,0],g(P.gland)));
+  L.push('<path d="M186 250 L178 276" stroke="'+g(P.gland)+'" stroke-width="4" fill="none"/>');
+  L.push(ell([176,285,11,7,0],g(P.gland)));
+  L.push(ell([176,316,24,13,0],g(P.air)));
+  L.push('<path d="M60 272 L148 278 L150 326 L72 320 Z" fill="'+g(P.air)+'"/>');
+  L.push('<path d="M92 276 L96 322 M118 278 L122 324" stroke="'+g(P.csf+30)+'" stroke-width="1" opacity=".5"/>');
+  if(f){
+    if(f.edema)f.edema.forEach(s=>L.push(ell(s,g(P.edema),'opacity=".75"')));
+    if(f.hyper)f.hyper.forEach(s=>L.push(ell(s,g(P.bone),'')));
+    const v=t.v[mi],vc=(t.vc||[70,26,26,240,12]).slice();
+    if(!t.vc){vc[0]=P.csf;vc[1]=P.csf;vc[2]=P.csf;vc[3]=P.csf;vc[4]=P.csf}
+    (f.solid||[]).forEach(s=>{L.push(ell(s,g(v),'stroke="'+g(v-25)+'" stroke-width="1"'));
+      if(f.het){const sp=[[-.35,-.2,.25,.2],[.3,.15,.22,.25],[0,.4,.2,.18]];sp.forEach((q,k)=>L.push(ell([s[0]+q[0]*s[2],s[1]+q[1]*s[3],q[2]*s[2],q[3]*s[3],0],g(v+(k%2?-34:30)),'opacity=".8"')))}});
+    (f.cyst||[]).forEach(s=>{const rim=(f.rim&&mi==2)?'stroke="'+g(235)+'" stroke-width="2.4"':'stroke="'+g(vc[mi]-18)+'" stroke-width="1"';L.push(ell(s,g(vc[mi]),rim))});
+    (f.nod||[]).forEach(s=>L.push(ell(s,g(v),'stroke="'+g(v-25)+'" stroke-width="1"')));
+    (f.calc||[]).forEach(c=>L.push('<circle cx="'+c[0]+'" cy="'+c[1]+'" r="2.6" fill="'+(mi==0?'#fff':'#050505')+'"/>'));
+    if(f.voids&&(mi==1||mi==3||mi==2))f.voids.forEach(c=>L.push('<path d="M'+(c[0]-6)+' '+c[1]+' q6 -7 12 0" stroke="#000" stroke-width="1.6" fill="none"/>'));
+    if(f.tail&&mi==2)f.tail.forEach(c=>L.push('<path d="M'+c[0]+' '+c[1]+' L'+c[2]+' '+c[3]+'" stroke="'+g(240)+'" stroke-width="2.6" stroke-linecap="round" fill="none"/>'));
+  }
+  if(o.labels){
+    const lb=[['Cuerpo calloso',150,98],['Lat.',130,150],['III vent.',204,200],['Pineal',270,176],['IV vent.',262,296],['Cerebelo',300,262],['Tronco',222,330],['Silla',140,296],['Etmoides',70,306],['Clivus',208,350],['Planum',92,262],['Frontal',80,150],['Quiasma',112,238]];
+    lb.forEach(a=>L.push('<text x="'+a[1]+'" y="'+a[2]+'" font-size="9.5" fill="#fff" stroke="#000" stroke-width="2.2" paint-order="stroke" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700">'+a[0]+'</text>'));
+  }
+  if(o.map){
+    const B={ant:[26,152],med:[152,198],post:[198,392]};
+    Object.keys(B).forEach(k=>{const b=B[k],sel=o.sel===k;
+      L.push('<rect class="band" data-f="'+k+'" x="'+b[0]+'" y="8" width="'+(b[1]-b[0])+'" height="364" fill="'+F[k].color+'" opacity="'+(sel?.34:.13)+'" tabindex="0" role="button" aria-label="'+esc(F[k].n)+'"/>');
+      L.push('<text x="'+((b[0]+b[1])/2)+'" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="#000" stroke-width="2.4" paint-order="stroke" pointer-events="none" font-family="Bricolage Grotesque,sans-serif">'+({ant:'ANTERIOR',med:'MEDIA',post:'POSTERIOR'})[k]+'</text>')});
+    L.push('<path d="M152 8 V372 M198 8 V372" stroke="#fff" stroke-dasharray="4 4" opacity=".5" pointer-events="none"/>');
+    TUMORES.forEach(tt=>{const m=tt.fig.mark,fc=F[tt.fosa[0]].color,dim=o.sel&&tt.fosa.indexOf(o.sel)<0;
+      L.push('<g class="mk" data-id="'+tt.id+'" tabindex="0" role="button" aria-label="'+esc(tt.n)+'" opacity="'+(dim?.25:1)+'"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="10" fill="'+fc+'" stroke="#fff" stroke-width="2"/><text x="'+m[0]+'" y="'+(m[1]+4)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" pointer-events="none" font-family="Atkinson Hyperlegible,sans-serif">'+tt.num+'</text></g>')});
+  }
+  return '<svg viewBox="0 0 400 380" role="img" aria-label="'+esc(o.alt||'Esquema sagital de la línea media del cerebro')+'" xmlns="http://www.w3.org/2000/svg">'+L.join('')+'</svg>';
+}
+
+/* ───────── Pestañas ───────── */
+function goTab(n){
+  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
+  $$('.panel').forEach(p=>p.hidden=p.id!=='p-'+n);
+  window.scrollTo(0,0);
+}
+$$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+
+/* ───────── Mapa ───────── */
+const S={mapF:null,etq:false,ficha:TUMORES[0].id,modo:2};
+function renderMapa(){
+  $('#mapa-svg').innerHTML=sag(null,1,{map:true,sel:S.mapF,labels:S.etq});
+  $('#mapa-fosas').innerHTML=FOSAS.map(f=>{
+    const ts=TUMORES.filter(t=>t.fosa.indexOf(f.id)>=0);
+    return '<div class="card" style="border-color:'+(S.mapF===f.id?f.color:'var(--linea)')+'"><h3 style="margin-top:.2rem"><span class="chip" style="background:'+f.color+'">'+esc(f.id==='ant'?'Anterior':f.id==='med'?'Media':'Posterior')+'</span> '+esc(f.n)+'</h3>'
+     +'<p>'+esc(f.lim)+'</p><p class="fino">'+esc(f.nota)+'</p><p><b>Qué pasa:</b> '+esc(f.sx)+'</p>'
+     +'<div class="row">'+ts.map(t=>'<button class="btn sm" data-id="'+t.id+'">'+t.num+'. '+esc(t.corto)+'</button>').join('')+'</div></div>'}).join('');
+}
+$('#mapa-svg').addEventListener('click',e=>{
+  const m=e.target.closest('.mk');if(m){openFicha(m.dataset.id);return}
+  const b=e.target.closest('.band');if(b){S.mapF=S.mapF===b.dataset.f?null:b.dataset.f;renderMapa()}});
+$('#mapa-svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target;if(el.matches('.mk,.band')){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
+$('#mapa-fosas').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openFicha(b.dataset.id)});
+$('#btn-etq').addEventListener('click',e=>{S.etq=!S.etq;e.target.setAttribute('aria-pressed',S.etq);renderMapa()});
+
+/* ───────── Fichas ───────── */
+function renderSelect(){
+  $('#fsel').innerHTML=FOSAS.map(f=>'<optgroup label="'+esc(f.n)+'">'+TUMORES.filter(t=>t.fosa[0]===f.id).map(t=>'<option value="'+t.id+'">'+t.num+'. '+esc(t.n)+'</option>').join('')+'</optgroup>').join('');
+}
+function openFicha(id){S.ficha=id;S.modo=2;renderFicha();goTab('fichas')}
+function misHtml(id){
+  const a=store.get('thl-img-'+id,[]);
+  return a.map((s,i)=>'<div class="it"><img src="'+s+'" alt="Imagen propia '+(i+1)+'" data-z="'+i+'"><button class="del" data-del="'+i+'" aria-label="Borrar imagen '+(i+1)+'">×</button></div>').join('')||'<p class="fino">Aún no agregaste imágenes.</p>';
+}
+function renderFicha(){
+  const t=T[S.ficha];$('#fsel').value=t.id;
+  const fc=t.fosa.map(x=>'<span class="chip" style="background:'+F[x].color+'">'+esc(x==='ant'?'Fosa anterior':x==='med'?'Fosa media / selar':'Fosa posterior / pineal')+'</span>').join(' ');
+  const k=MODOS[S.modo].k;
+  $('#ficha').innerHTML=
+   '<h2 style="margin-top:.8rem">'+t.num+'. '+esc(t.n)+'</h2><div class="row">'+fc+'</div>'
+   +'<p><b>Edad:</b> '+esc(t.edad)+'</p><p>'+esc(t.res)+'</p>'
+   +'<div class="dos"><div><div class="fig" id="f-fig">'+sag(t,S.modo,{alt:'Esquema sagital, '+MODOS[S.modo].n})+'</div>'
+   +'<div class="row" style="margin-top:.5rem" role="group" aria-label="Secuencia">'+MODOS.map((m,i)=>'<button class="btn sm" data-m="'+i+'" aria-pressed="'+(i===S.modo)+'">'+m.n+'</button>').join('')+'</div>'
+   +'<p class="figcap" id="f-cap" aria-live="polite"><b>'+MODOS[S.modo].n+':</b> '+esc(t.img[k])+'</p><p class="fino">Esquema didáctico, no es un estudio de un paciente.</p></div>'
+   +'<div>'
+   +'<details class="acc" open><summary>Clínica y déficit</summary><div class="cuerpo"><h4>Qué cuenta el paciente</h4><ul>'+li(t.cli)+'</ul><h4>Qué se encuentra al examinar</h4><ul>'+li(t.def)+'</ul></div></details>'
+   +'<details class="acc"><summary>Imagen: TC y resonancia</summary><div class="cuerpo"><h4>TC</h4><ul>'+li(t.tc)+'</ul><h4>RM</h4><ul>'+li(t.rm)+'</ul>'
+     +'<h4>Mis imágenes</h4><p class="fino">Agrega capturas de tus propios estudios, <b>sin nombre ni datos del paciente</b>. Se guardan solo en este navegador. Para ver un estudio completo: <a href="visor-estudios.html">visor de estudios</a>.</p>'
+     +'<div class="row mis" id="mis">'+misHtml(t.id)+'</div><div class="row" style="margin-top:.5rem"><label class="btn sm" for="file-in" style="display:inline-flex;align-items:center">Agregar imagen</label><input type="file" id="file-in" accept="image/*" multiple style="position:absolute;left:-9999px"><span class="fino" id="file-msg" aria-live="polite"></span></div></div></details>'
+   +'<details class="acc"><summary>Diagnóstico diferencial</summary><div class="cuerpo"><ul>'+t.ddx.map(d=>'<li><b>'+esc(d[0])+'.</b> '+esc(d[1])+'</li>').join('')+'</ul></div></details>'
+   +'<details class="acc"><summary>Tratamiento quirúrgico</summary><div class="cuerpo"><h4>Abordajes</h4><ul>'+t.cx.abord.map(d=>'<li><b>'+esc(d[0])+'.</b> '+esc(d[1])+'</li>').join('')+'</ul><h4>A tener en cuenta</h4><ul>'+li(t.cx.nota)+'</ul></div></details>'
+   +'<details class="acc"><summary>Si no se opera: qué medir y cómo seguir</summary><div class="cuerpo"><h4>Cuándo</h4><ul>'+li(t.nocx.cuando)+'</ul><h4>Qué medir</h4><ul>'+li(t.nocx.medir)+'</ul><h4>Cómo seguir</h4><ul>'+li(t.nocx.seguir)+'</ul><p><button class="btn sm" data-go="medidas">Abrir calculadoras</button></p></div></details>'
+   +'<details class="acc" open><summary>Perlas para recordar</summary><div class="cuerpo"><ul>'+li(t.perlas)+'</ul></div></details>'
+   +'</div></div>'
+   +'<div class="row" style="margin-top:.8rem"><button class="btn pri" data-quiz="'+t.id+'">Practicar esta ficha</button></div>';
+}
+$('#fsel').addEventListener('change',e=>{S.ficha=e.target.value;S.modo=2;renderFicha()});
+function step(d){const i=TUMORES.findIndex(t=>t.id===S.ficha);S.ficha=TUMORES[(i+d+TUMORES.length)%TUMORES.length].id;S.modo=2;renderFicha();window.scrollTo(0,0)}
+$('#f-prev').addEventListener('click',()=>step(-1));$('#f-next').addEventListener('click',()=>step(1));
+$('#ficha').addEventListener('click',e=>{
+  const m=e.target.closest('[data-m]');
+  if(m){S.modo=+m.dataset.m;const t=T[S.ficha];$('#f-fig').innerHTML=sag(t,S.modo,{alt:'Esquema sagital, '+MODOS[S.modo].n});$('#f-cap').innerHTML='<b>'+MODOS[S.modo].n+':</b> '+esc(t.img[MODOS[S.modo].k]);$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b===m));return}
+  const q=e.target.closest('[data-quiz]');if(q){startQuiz({tumor:q.dataset.quiz});goTab('quiz');return}
+  const gt=e.target.closest('[data-go]');if(gt){goTab(gt.dataset.go);return}
+  const z=e.target.closest('img[data-z]');if(z){$('#zoom img').src=z.src;$('#zoom').hidden=false;$('#zoom-x').focus();return}
+  const d=e.target.closest('[data-del]');if(d){const a=store.get('thl-img-'+S.ficha,[]);a.splice(+d.dataset.del,1);store.set('thl-img-'+S.ficha,a);$('#mis').innerHTML=misHtml(S.ficha)}
+});
+$('#zoom-x').addEventListener('click',()=>{$('#zoom').hidden=true});
+$('#zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('#zoom').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').hidden=true});
+$('#ficha').addEventListener('change',e=>{
+  if(e.target.id!=='file-in')return;
+  const id=S.ficha,msg=$('#file-msg'),files=Array.from(e.target.files);
+  files.forEach(file=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      const sc=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      const a=store.get('thl-img-'+id,[]);
+      if(a.length>=6){msg.textContent='Máximo 6 imágenes por ficha.';return}
+      a.push(c.toDataURL('image/jpeg',.72));
+      if(store.set('thl-img-'+id,a)){msg.textContent='Imagen agregada.';if(S.ficha===id)$('#mis').innerHTML=misHtml(id)}else msg.textContent='No cupo en el navegador. Borra alguna imagen.';
+    };
+    im.onerror=()=>{msg.textContent='No se pudo leer esa imagen.'};
+    im.src=url;
+  });
+  e.target.value='';
+});
+
+/* ───────── Diagnóstico diferencial ───────── */
+const DF=[
+ ['edad','Edad',[['n','Niño (menos de 12)'],['j','Joven (12 a 30)'],['a','Adulto (30 a 60)'],['m','Mayor (más de 60)']]],
+ ['fosa','Fosa',[['ant','Anterior'],['med','Media / selar'],['post','Posterior / pineal']]],
+ ['calc','Calcificación en TC',[['s','Sí'],['n','No']]],
+ ['quiste','Componente quístico',[['s','Sí'],['n','No']]],
+ ['realce','Realce con contraste',[['i','Intenso y homogéneo'],['h','Heterogéneo o variable'],['l','Leve o ausente']]],
+ ['tc','Densidad en TC',[['hi','Hiperdenso'],['is','Isodenso'],['hy','Hipodenso']]],
+ ['dwi','Restricción en difusión',[['s','Sí'],['n','No']]],
+ ['hidro','Hidrocefalia',[['s','Sí'],['n','No']]],
+ ['di','Diabetes insípida',[['s','Sí'],['n','No']]]
+];
+const DFNOM={edad:'edad',fosa:'fosa',calc:'calcio',quiste:'quiste',realce:'realce',tc:'densidad',dwi:'difusión',hidro:'hidrocefalia',di:'diabetes insípida'};
+$('#ddx-form').innerHTML=DF.map(d=>'<div class="campo"><label for="d-'+d[0]+'">'+d[1]+'</label><select id="d-'+d[0]+'" data-k="'+d[0]+'"><option value="">Cualquiera</option>'+d[2].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></div>').join('');
+function ddx(){
+  const sel={};$$('#ddx-form select').forEach(s=>{if(s.value)sel[s.dataset.k]=s.value});
+  const ks=Object.keys(sel);
+  const rows=TUMORES.map(t=>{
+    let sc=0;const det=[];
+    ks.forEach(k=>{
+      let m;
+      if(k==='edad')m=t.f.edad.indexOf(sel[k])>=0?1:0;
+      else if(k==='fosa')m=t.fosa.indexOf(sel[k])>=0?1:0;
+      else m=t.f[k]===sel[k]?1:(t.f[k]==='v'?.5:0);
+      sc+=m;det.push([k,m]);
+    });
+    return {t,p:ks.length?sc/ks.length:0,det};
+  }).sort((a,b)=>b.p-a.p||a.t.num-b.t.num);
+  if(!ks.length){$('#ddx-out').innerHTML='<p class="fino">Elige al menos un dato para ordenar la lista.</p>';return}
+  $('#ddx-out').innerHTML=rows.map((r,i)=>{
+    const pc=Math.round(r.p*100);
+    return '<div class="card'+(pc<40?' dim':'')+'"><div class="row" style="justify-content:space-between"><b>'+(i+1)+'. '+esc(r.t.n)+'</b><span class="res">'+pc+' %</span></div><div class="barra" aria-hidden="true"><i style="width:'+pc+'%"></i></div>'
+     +'<div class="row" style="gap:.3rem .9rem">'+r.det.map(d=>'<span class="'+(d[1]===1?'ok':d[1]===.5?'med':'no')+'">'+(d[1]===1?'✓':d[1]===.5?'~':'✗')+' '+DFNOM[d[0]]+'</span>').join('')+'</div>'
+     +'<div class="row" style="margin-top:.4rem"><button class="btn sm" data-id="'+r.t.id+'">Abrir ficha</button></div></div>'}).join('')
+     +'<p class="fino">✓ coincide · ~ a veces · ✗ no coincide.</p>';
+}
+$('#ddx-form').addEventListener('change',ddx);
+$('#ddx-clear').addEventListener('click',()=>{$$('#ddx-form select').forEach(s=>s.value='');ddx()});
+$('#ddx-out').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openFicha(b.dataset.id)});
+
+/* ───────── Campos visuales ───────── */
+const C={id:CAMPOS[0].id,sev:1};
+function campoSvg(c,et){
+  const r=58,cx=75,cy=78,dark='#1b2154';
+  const Q={UR:'M'+cx+' '+cy+' L'+(cx+r)+' '+cy+' A'+r+' '+r+' 0 0 0 '+cx+' '+(cy-r)+' Z',UL:'M'+cx+' '+cy+' L'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 0 '+(cx-r)+' '+cy+' Z',
+     LL:'M'+cx+' '+cy+' L'+(cx-r)+' '+cy+' A'+r+' '+r+' 0 0 0 '+cx+' '+(cy+r)+' Z',LR:'M'+cx+' '+cy+' L'+cx+' '+(cy+r)+' A'+r+' '+r+' 0 0 0 '+(cx+r)+' '+cy+' Z'};
+  const map={od:{ST:'UR',IT:'LR',SN:'UL',IN:'LL'},os:{ST:'UL',IT:'LL',SN:'UR',IN:'LR'}};
+  function eye(key,label){
+    const lost=et[key]||[];let s='<svg viewBox="0 0 150 168" style="width:100%;max-width:230px" role="img" aria-label="Campo visual '+label+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff" stroke="#1b2154" stroke-width="2"/>';
+    if(lost.indexOf('ALL')>=0)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+dark+'" opacity=".88"/>';
+    ['ST','IT','SN','IN'].forEach(q=>{if(lost.indexOf(q)>=0)s+='<path d="'+Q[map[key][q]]+'" fill="'+dark+'" opacity=".88"/>'});
+    if(lost.indexOf('C')>=0)s+='<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="'+dark+'"/>';
+    if(lost.indexOf('MAC')>=0)s+='<circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#fff" stroke="#1b2154" stroke-dasharray="3 3"/>';
+    s+='<path d="M'+(cx-r)+' '+cy+' H'+(cx+r)+' M'+cx+' '+(cy-r)+' V'+(cy+r)+'" stroke="#E8506E" stroke-width="1" opacity=".8"/>';
+    s+='<text x="'+cx+'" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2154">'+label+'</text>';
+    s+='<text x="'+(key==='od'?cx+r-2:cx-r+2)+'" y="14" text-anchor="'+(key==='od'?'end':'start')+'" font-size="9" fill="#5a6080">temporal</text><text x="'+(key==='od'?cx-r+2:cx+r-2)+'" y="14" text-anchor="'+(key==='od'?'start':'end')+'" font-size="9" fill="#5a6080">nasal</text></svg>';
+    return s;
+  }
+  return '<div class="row" style="justify-content:space-around;align-items:flex-start;flex-wrap:nowrap">'+eye('os','OI (izq.)')+eye('od','OD (der.)')+'</div>';
+}
+function renderCampos(){
+  const c=CAMPOS.find(x=>x.id===C.id),n=c.etapas.length,et=c.etapas[Math.min(C.sev,n)-1];
+  $('#campos-btns').innerHTML=CAMPOS.map(x=>'<button class="btn" data-c="'+x.id+'" aria-pressed="'+(x.id===C.id)+'">'+esc(x.n)+'</button>').join('');
+  $('#campos-svg').innerHTML=campoSvg(c,et);
+  $('#campos-sev').hidden=n<2;
+  if(n>=2){$('#sev').max=n;$('#sev').value=Math.min(C.sev,n);$('#sev-v').textContent=['','inicial','intermedio','avanzado'][Math.min(C.sev,n)]}
+  $('#campos-txt').innerHTML='<b>'+esc(c.n)+'.</b> '+esc(c.txt);
+  $('#campos-tum').innerHTML=c.tum.length?'<span class="fino">Tumores típicos:</span>'+c.tum.map(id=>'<button class="btn sm" data-id="'+id+'">'+esc(T[id].corto)+'</button>').join(''):'<span class="fino">Más típico de lesiones vasculares o tumores hemisféricos que de línea media.</span>';
+}
+$('#campos-btns').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){C.id=b.dataset.c;C.sev=1;renderCampos()}});
+$('#sev').addEventListener('input',e=>{C.sev=+e.target.value;renderCampos()});
+$('#campos-tum').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openFicha(b.dataset.id)});
+
+/* ───────── Medidas ───────── */
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:null};
+function vol(a,b,c){const k=$('#vu').value==='mm'?1000:1;return a*b*c/2/k}
+function medVol(){
+  const v1=[num('#a1'),num('#b1'),num('#c1')],v2=[num('#a2'),num('#b2'),num('#c2')],m=num('#mes');
+  const ok1=v1.every(Boolean),ok2=v2.every(Boolean);
+  if(!ok1&&!ok2){$('#vol-out').textContent='Escribe los diámetros.';return}
+  let s='';const V1=ok1?vol(...v1):null,V2=ok2?vol(...v2):null;
+  if(ok1)s+='Primer estudio: '+V1.toFixed(2)+' cm³. ';
+  if(ok2)s+='Control: '+V2.toFixed(2)+' cm³. ';
+  if(ok1&&ok2){
+    const d=(V2-V1)/V1*100;s+='<br>Cambio: '+(d>=0?'+':'')+d.toFixed(0)+' %.';
+    if(m&&V2>V1&&V1>0){const td=m*Math.LN2/Math.log(V2/V1);s+=' Tiempo de duplicación aproximado: '+td.toFixed(1)+' meses.'}
+    if(m&&V2>V1&&m>0){s+=' Crecimiento: '+((V2-V1)/m).toFixed(2)+' cm³/mes.'}
+    s+='<br><span class="fino">Un cambio pequeño puede ser error de medida; confirma con el mismo plano y secuencia.</span>';
+  }
+  $('#vol-out').innerHTML=s;
+}
+['a1','b1','c1','a2','b2','c2','mes','vu'].forEach(i=>$('#'+i).addEventListener('input',medVol));
+function medEv(){const a=num('#ev1'),b=num('#ev2');if(!a||!b){$('#ev-out').textContent='Escribe los dos anchos.';return}const r=a/b;$('#ev-out').textContent='Índice de Evans: '+r.toFixed(2)+(r>0.3?' (mayor de 0,30: ventriculomegalia)':' (hasta 0,30: normal)')}
+['ev1','ev2'].forEach(i=>$('#'+i).addEventListener('input',medEv));
+const KN=['Grado 0: no sobrepasa la tangente medial. Cavernoso libre.','Grado 1: sobrepasa la tangente medial, pero no la línea intercarotídea.','Grado 2: sobrepasa la línea intercarotídea, pero no la tangente lateral.','Grado 3: sobrepasa la tangente lateral. Invasión del seno cavernoso.','Grado 4: rodea por completo la carótida intracavernosa.'];
+function knosp(){
+  const k=+$('#kn').value,X=[236,256,270,298,310][k];
+  let s='<svg viewBox="0 0 400 300" role="img" aria-label="Esquema coronal de Knosp, grado '+k+'" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fff"/>';
+  s+='<path d="M170 80 C170 60 230 60 230 80" fill="none"/>';
+  s+='<path d="M200 70 L200 270" stroke="#cfd5ee" stroke-dasharray="4 4"/>';
+  s+='<ellipse cx="'+((170+X)/2)+'" cy="200" rx="'+((X-170)/2+0)+'" ry="58" fill="#E8506E" opacity=".55" stroke="#b3243f" stroke-width="2"/>';
+  s+='<ellipse cx="200" cy="215" rx="42" ry="50" fill="#FFB000" opacity=".65"/>';
+  s+='<circle cx="270" cy="105" r="15" fill="#1b2154"/><circle cx="276" cy="195" r="22" fill="#1b2154"/>';
+  s+='<path d="M255 105 L254 195" stroke="#12643f" stroke-width="2.5"/><path d="M270 105 L276 195" stroke="#12643f" stroke-width="2.5" stroke-dasharray="6 3"/><path d="M285 105 L298 195" stroke="#12643f" stroke-width="2.5"/>';
+  s+='<text x="248" y="92" text-anchor="end" font-size="11" fill="#12643f" font-weight="700">medial</text><text x="300" y="92" font-size="11" fill="#12643f" font-weight="700">lateral</text><text x="270" y="86" text-anchor="middle" font-size="11" fill="#12643f" font-weight="700">centro</text>';
+  s+='<text x="276" y="199" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">ACI</text><text x="270" y="109" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">ACI</text>';
+  s+='<text x="196" y="228" text-anchor="end" font-size="10" fill="#7a5a00" font-weight="700">hipófisis</text>';
+  s+='<text x="12" y="290" font-size="11" fill="#5a6080">Rojo: tumor · Azul: carótida (ACI) · Verde: líneas de Knosp</text></svg>';
+  $('#knosp-svg').innerHTML=s;$('#kn-out').textContent=KN[k];
+}
+$('#kn').addEventListener('input',knosp);
+
+/* ───────── Preguntas ───────── */
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'q'+(h>>>0).toString(36)};
+QUIZ.forEach(q=>q.id=hash(q.q));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q={pool:[],i:0,ok:0,fail:[],done:false};
+function quizHome(){
+  const fails=store.get('thl-fails',[]),st=store.get('thl-stats',{n:0,ok:0});
+  const nf=QUIZ.filter(q=>fails.indexOf(q.id)>=0).length;
+  $('#quiz').innerHTML=
+   '<p>'+QUIZ.length+' preguntas, con explicación después de cada una. Algunas llevan un esquema que debes interpretar.</p>'
+   +(st.n?'<p class="fino">Tu historial en este navegador: '+st.ok+' de '+st.n+' respuestas correctas ('+Math.round(st.ok/st.n*100)+' %).</p>':'')
+   +'<div class="card"><h3 style="margin-top:0">¿Qué quieres practicar?</h3><div class="campos">'
+   +'<div class="campo"><label for="q-f">Tema</label><select id="q-f"><option value="">Todas las fosas</option>'+FOSAS.map(f=>'<option value="fosa:'+f.id+'">'+esc(f.n)+'</option>').join('')+'<option value="">──────────</option>'+TUMORES.map(t=>'<option value="tumor:'+t.id+'">'+esc(t.corto)+'</option>').join('')+(nf?'<option value="falladas">Solo las que fallé ('+nf+')</option>':'')+'</select></div>'
+   +'<div class="campo"><label for="q-n">Cantidad</label><select id="q-n"><option value="10">10 preguntas</option><option value="20">20 preguntas</option><option value="999">Todas</option></select></div></div>'
+   +'<div class="row" style="margin-top:.7rem"><button class="btn pri" id="q-go">Empezar</button>'+(st.n?'<button class="btn sm" id="q-reset">Borrar mi historial</button>':'')+'</div></div>';
+}
+function startQuiz(o){
+  const fails=store.get('thl-fails',[]);let pool=QUIZ;
+  if(o.tumor)pool=QUIZ.filter(q=>q.t===o.tumor);
+  else if(o.fosa)pool=QUIZ.filter(q=>q.f===o.fosa);
+  else if(o.falladas)pool=QUIZ.filter(q=>fails.indexOf(q.id)>=0);
+  pool=shuffle(pool).slice(0,o.n||999);
+  if(!pool.length){$('#quiz').innerHTML='<p>No hay preguntas con ese filtro.</p><button class="btn" id="q-home">Volver</button>';return}
+  Q.pool=pool;Q.i=0;Q.ok=0;Q.fail=[];Q.done=false;showQ();
+}
+function showQ(){
+  const q=Q.pool[Q.i];
+  const opts=shuffle(q.o.map((t,i)=>({t,c:i===0})));Q.cur={q,opts,ans:null};
+  $('#quiz').innerHTML=
+   '<p class="fino" aria-live="polite">Pregunta '+(Q.i+1)+' de '+Q.pool.length+' · Aciertos: '+Q.ok+'</p><div class="barra" aria-hidden="true"><i style="width:'+(Q.i/Q.pool.length*100)+'%"></i></div>'
+   +'<div class="card">'
+   +(q.fig?'<div class="fig" style="max-width:26rem;margin:0 auto .6rem">'+sag(T[q.fig.id],q.fig.modo,{alt:'Esquema sagital, '+MODOS[q.fig.modo].n+', sin nombre'})+'</div><p class="fino" style="text-align:center">Esquema didáctico, secuencia: '+MODOS[q.fig.modo].n+'.</p>':'')
+   +'<p style="font-size:1.08rem"><b>'+esc(q.q)+'</b></p><div role="group" aria-label="Opciones">'
+   +opts.map((o,i)=>'<button class="btn opt" data-o="'+i+'">'+'ABCD'[i]+'. '+esc(o.t)+'</button>').join('')+'</div>'
+   +'<div id="q-fb" aria-live="polite"></div></div>';
+}
+function answer(i){
+  const c=Q.cur;if(c.ans!==null)return;c.ans=i;
+  const good=c.opts[i].c,fails=store.get('thl-fails',[]),st=store.get('thl-stats',{n:0,ok:0});
+  st.n++;if(good){st.ok++;Q.ok++;const k=fails.indexOf(c.q.id);if(k>=0)fails.splice(k,1)}else{Q.fail.push(c.q);if(fails.indexOf(c.q.id)<0)fails.push(c.q.id)}
+  store.set('thl-fails',fails);store.set('thl-stats',st);
+  $$('#quiz .opt').forEach((b,k)=>{b.disabled=true;if(c.opts[k].c)b.classList.add('bien');else if(k===i)b.classList.add('mal')});
+  const last=Q.i>=Q.pool.length-1;
+  $('#q-fb').innerHTML='<div class="exp"><b class="'+(good?'ok':'no')+'">'+(good?'¡Correcto!':'No es esa.')+'</b> '+esc(c.q.e)+'</div>'
+   +'<div class="row"><button class="btn pri" id="q-next">'+(last?'Ver resultado':'Siguiente →')+'</button>'+(T[c.q.t]?'<button class="btn sm" data-id="'+c.q.t+'">Ver la ficha: '+esc(T[c.q.t].corto)+'</button>':'')+'</div>';
+  $('#q-next').focus();
+}
+function fin(){
+  const n=Q.pool.length,p=Math.round(Q.ok/n*100);
+  $('#quiz').innerHTML='<div class="card"><h3 style="margin-top:0">Resultado: '+Q.ok+' de '+n+' ('+p+' %)</h3><div class="barra"><i style="width:'+p+'%"></i></div>'
+   +(Q.fail.length?'<p><b>Para repasar:</b></p><ul>'+Q.fail.map(q=>'<li>'+esc(q.q.slice(0,110))+(q.q.length>110?'…':'')+(T[q.t]?' <button class="btn sm" data-id="'+q.t+'">'+esc(T[q.t].corto)+'</button>':'')+'</li>').join('')+'</ul>':'<p>¡Sin errores!</p>')
+   +'<div class="row"><button class="btn pri" id="q-home">Otra tanda</button>'+(Q.fail.length?'<button class="btn" id="q-again">Repetir las falladas</button>':'')+'</div></div>';
+}
+$('#quiz').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='q-go'){const v=$('#q-f').value,n=+$('#q-n').value,o={n};if(v.indexOf('fosa:')===0)o.fosa=v.slice(5);else if(v.indexOf('tumor:')===0)o.tumor=v.slice(6);else if(v==='falladas')o.falladas=true;startQuiz(o);return}
+  if(t.id==='q-reset'){store.set('thl-fails',[]);store.set('thl-stats',{n:0,ok:0});quizHome();return}
+  if(t.id==='q-home'){quizHome();return}
+  if(t.id==='q-again'){Q.pool=shuffle(Q.fail);Q.i=0;Q.ok=0;Q.fail=[];showQ();return}
+  if(t.id==='q-next'){if(Q.i>=Q.pool.length-1)fin();else{Q.i++;showQ();window.scrollTo(0,0)}return}
+  if(t.dataset.o!==undefined){answer(+t.dataset.o);return}
+  if(t.dataset.id){openFicha(t.dataset.id)}
+});
+
+/* ───────── Inicio ───────── */
+renderMapa();renderSelect();renderFicha();ddx();renderCampos();knosp();quizHome();
+})();
+</script>
+</body>
+</html>
